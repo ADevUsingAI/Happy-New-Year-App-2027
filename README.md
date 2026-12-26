@@ -39,3 +39,6 @@ Chromiumで20ゲームの画面起動・描画・一時停止・終了を確認�
 ## データとプライバシー
 
 各ゲームの自己ベスト、お気に入り、テーマ、サウンド設定は端末内に保存します。おみくじの1日1回制限は端末のローカル日付を使用します。サーバー認証がないため、端末時刻の変更までは防げません。
+
+
+> GitHub Pages is built from the exact source ZIP reconstructed from `.source-parts/` and ZIP integrity is checked before deployment.
