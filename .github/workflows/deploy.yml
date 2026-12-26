@@ -1,4 +1,4 @@
-name: Deploy to GitHub Pages
+name: Deploy もこ福 to GitHub Pages
 on:
   push:
     branches: [main]
@@ -22,12 +22,42 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+
       - name: Configure Pages
         uses: actions/configure-pages@v5
+
+      - name: Rebuild and validate source archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          cat \
+            .source-parts/00.b64 \
+            .source-parts/01.b64 \
+            .source-parts/02.b64 \
+            .source-parts/03a.b64 \
+            .source-parts/03b.b64 \
+            .source-parts/04.b64 \
+            .source-parts/05a.b64 \
+            > /tmp/mokofuku-source.b64
+          test "$(wc -c < /tmp/mokofuku-source.b64)" -eq 77460
+          base64 --decode /tmp/mokofuku-source.b64 > /tmp/mokofuku-redesign.zip
+          unzip -tq /tmp/mokofuku-redesign.zip
+          rm -rf _site
+          mkdir -p _site
+          unzip -q /tmp/mokofuku-redesign.zip -d _site
+          rm -rf _site/.github
+          test -s _site/index.html
+          test -s _site/app.js
+          test -s _site/styles.css
+          test -s _site/manifest.json
+          test -s _site/sw.js
+          test -s _site/icon-512.png
+
       - name: Upload site
         uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: _site
+
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4
