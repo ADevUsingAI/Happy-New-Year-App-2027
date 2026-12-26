@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
@@ -22,6 +22,8 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Configure Pages
         uses: actions/configure-pages@v5
@@ -53,8 +55,23 @@ jobs:
           test -s _site/manifest.json
           test -s _site/sw.js
           test -s _site/icon-512.png
-          echo "Top-level deployment files:"
+          echo "Validated deployment files:"
           find _site -maxdepth 1 -type f -printf '%f\\n' | sort
+
+      - name: Publish website files to repository root
+        shell: bash
+        run: |
+          set -euo pipefail
+          cp -a _site/. .
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f -- .nojekyll index.html app.js styles.css manifest.json sw.js icon.svg icon-192.png icon-512.png apple-touch-icon.png
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish もこ福 website files to repository root"
+            git push origin HEAD:main
+          else
+            echo "Repository root already matches the validated website."
+          fi
 
       - name: Upload site
         uses: actions/upload-pages-artifact@v3
