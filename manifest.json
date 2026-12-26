@@ -1,0 +1,21 @@
+{
+  "id": "./",
+  "name": "もこ福 2027",
+  "short_name": "もこ福",
+  "description": "もこもこ遊んで、福をひく。ひつじのミニゲーム5つと、毎日1回のおみくじ。",
+  "lang": "ja",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F7F5F0",
+  "theme_color": "#F7F5F0",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
