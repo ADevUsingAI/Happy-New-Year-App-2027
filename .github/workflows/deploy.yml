@@ -23,6 +23,14 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v4
 
+      - name: Ensure Pages uses GitHub Actions publishing
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh api --method PUT "repos/${GITHUB_REPOSITORY}/pages" -f build_type=workflow
+
       - name: Configure Pages
         uses: actions/configure-pages@v5
 
@@ -46,12 +54,15 @@ jobs:
           mkdir -p _site
           unzip -q /tmp/mokofuku-redesign.zip -d _site
           rm -rf _site/.github
+          touch _site/.nojekyll
           test -s _site/index.html
           test -s _site/app.js
           test -s _site/styles.css
           test -s _site/manifest.json
           test -s _site/sw.js
           test -s _site/icon-512.png
+          echo "Top-level deployment files:"
+          find _site -maxdepth 1 -type f -printf '%f\\n' | sort
 
       - name: Upload site
         uses: actions/upload-pages-artifact@v3
@@ -61,3 +72,15 @@ jobs:
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4
+
+      - name: Verify published homepage
+        env:
+          PAGE_URL: ${{ steps.deployment.outputs.page_url }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo "Published URL: ${PAGE_URL}"
+          curl --fail --show-error --location --retry 8 --retry-all-errors --retry-delay 10 "${PAGE_URL}" -o /tmp/published-index.html
+          grep -qi '<html' /tmp/published-index.html
+          grep -qi 'もこ福' /tmp/published-index.html
+          echo "Published homepage returned HTTP 200 and contains the app title."
