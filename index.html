@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f6f5f1">
+  <meta name="description" content="もこ福。ひつじたちと楽しむ、20種類の小さなゲームと毎日のおみくじ。">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="もこ福">
+  <title>もこ福 — ひつじと過ごす、小さなひととき。</title>
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <div class="app-shell" id="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#home" data-nav="home" aria-label="もこ福 ホーム">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 44 44" fill="none"><circle cx="22" cy="15" r="10.5" stroke="currentColor" stroke-width="1.15"/><path d="M10.1 29.4c-3.7-4.9.5-9.2 5.1-7.8.4-5.8 7.5-8.5 11.5-3.8 5-2.7 10.1 1.7 8.1 6.8 3.9 4.3-.6 10.1-5.6 8.5-3.7 3.4-9.7 1.7-10.4-2.2-4.7 1-8.1-.7-8.7-1.5Z" fill="currentColor"/><circle cx="18.4" cy="27.8" r="1.1" fill="#51463D"/><circle cx="26.2" cy="27.8" r="1.1" fill="#51463D"/><ellipse cx="22.3" cy="31.4" rx="1.8" ry="1.15" fill="#D68D82"/><path d="M20 33.2q2.2 2 4.5 0" stroke="#51463D" stroke-width="1" stroke-linecap="round"/></svg>
+        </span>
+        <span class="brand-text"><strong>もこ福</strong><small>MOKOFUKU</small></span>
+      </a>
+      <div class="topbar-actions">
+        <button class="icon-button" id="sound-toggle" type="button" aria-label="サウンドをオフにする" aria-pressed="true" title="サウンド"><span id="sound-icon">♪</span></button>
+        <button class="icon-button" id="settings-open" type="button" aria-label="設定" title="設定"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.7a3.3 3.3 0 1 0 0 6.6 3.3 3.3 0 0 0 0-6.6Z"/><path d="m19.4 13.4 1.1.8-1.1 1.9-1.3-.5a7.6 7.6 0 0 1-1.5.9l-.2 1.4h-2.2l-.3-1.4a7.6 7.6 0 0 1-1.7 0l-.8 1.2-1.9-1.1.5-1.3a7.6 7.6 0 0 1-.9-1.5l-1.4-.2v-2.2l1.4-.3a7.6 7.6 0 0 1 0-1.7L7.9 8.6 9 6.7l1.3.5a7.6 7.6 0 0 1 1.5-.9l.2-1.4h2.2l.3 1.4a7.6 7.6 0 0 1 1.7 0l.8-1.2 1.9 1.1-.5 1.3a7.6 7.6 0 0 1 .9 1.5l1.4.2v2.2l-1.4.3a7.6 7.6 0 0 1 0 1.7Z"/></svg></button>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <section class="view home-view" id="view-home" aria-labelledby="home-title">
+        <section class="hero-card">
+          <div class="hero-copy">
+            <p class="eyebrow">A LITTLE MOMENT OF JOY</p>
+            <h1 id="home-title">ひつじと過ごす、<br><span>小さなひととき。</span></h1>
+            <p class="hero-subtitle">気分に合わせて、好きな遊びをひとつ。</p>
+            <div class="hero-meta"><span class="hero-count"><b id="hero-game-count">20</b> GAMES</span><span class="meta-divider"></span><span>いつでも、どこでも。</span></div>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
+            <span class="hero-spark spark-one">✳</span><span class="hero-spark spark-two">✧</span>
+            <svg class="hero-sheep" viewBox="0 0 220 210" fill="none"><ellipse cx="113" cy="166" rx="67" ry="13" fill="#947C5D" opacity=".14"/><path d="M49 111c-15-20 4-42 24-36 2-26 31-36 49-17 22-17 49 2 43 25 23 14 17 42-8 46-7 23-39 27-53 9-20 16-53 5-55-19Z" fill="#FFFDF8" stroke="#E8DFD1" stroke-width="3"/><path d="M67 59c-13-22 0-35 15-32 11 3 14 20 9 35M145 61c8-24 27-28 34-15 5 10-3 24-17 32" fill="#FFFDF8" stroke="#E8DFD1" stroke-width="4" stroke-linecap="round"/><path d="M73 91c5-17 24-26 41-18 11-15 34-11 38 8 19 8 19 31 4 40-5 18-30 21-43 8-16 11-38 1-40-15-10-3-12-14 0-23Z" fill="#F7E4D8"/><circle cx="97" cy="111" r="3.2" fill="#55493F"/><circle cx="131" cy="111" r="3.2" fill="#55493F"/><ellipse cx="114" cy="120" rx="5" ry="3.5" fill="#D98E82"/><path d="M108 128q6 6 12 0" stroke="#55493F" stroke-width="2" stroke-linecap="round"/><ellipse cx="82" cy="123" rx="9" ry="5" fill="#F1B8AB" opacity=".55"/><ellipse cx="147" cy="123" rx="9" ry="5" fill="#F1B8AB" opacity=".55"/><path d="M83 163v13m57-13v13" stroke="#A88C75" stroke-width="8" stroke-linecap="round"/><path d="M75 177h18m38 0h18" stroke="#806D59" stroke-width="4" stroke-linecap="round"/><path d="M53 75c-7-9-5-18 2-22 8-4 16 2 17 12" stroke="#D4B47B" stroke-width="3" stroke-linecap="round"/><path d="M171 80c9-9 19-7 22 1 2 7-5 15-14 15" stroke="#D4B47B" stroke-width="3" stroke-linecap="round"/></svg>
+            <span class="hero-cloud cloud-left"></span><span class="hero-cloud cloud-right"></span>
+          </div>
+        </section>
+
+        <section class="fortune-card" aria-labelledby="fortune-heading">
+          <div class="fortune-label"><span class="fortune-icon">✳</span><span>今日のたのしみ</span><span class="fortune-date" id="fortune-date"></span></div>
+          <div class="fortune-content" id="fortune-content">
+            <div class="fortune-seal" aria-hidden="true"><span>福</span></div>
+            <div class="fortune-copy"><h2 id="fortune-heading">今日の羊おみくじ</h2><p id="fortune-description">今日のあなたに、やさしい追い風を。</p><button class="text-action" id="draw-fortune" type="button">おみくじを引く <span aria-hidden="true">↗</span></button></div>
+          </div>
+          <div class="fortune-bottom"><span id="fortune-status">おみくじは1日1回。明日また引けます。</span><span class="fortune-sparkle" aria-hidden="true">✧</span></div>
+        </section>
+
+        <section class="library-section" aria-labelledby="games-heading">
+          <div class="section-heading"><div><p class="eyebrow">THE LITTLE GAME LIBRARY</p><h2 id="games-heading">今日の気分で選ぼう</h2><p class="section-subtitle">20の遊びから、ぴったりのひとつを。</p></div><span class="library-total"><b id="visible-game-count">20</b><small>GAMES</small></span></div>
+          <div class="search-row"><label class="search-box"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.4 4.4"/></svg><input id="game-search" type="search" placeholder="ゲームを検索" autocomplete="off" aria-label="ゲームを検索"><kbd>⌘ K</kbd></label><button class="filter-button" id="filter-open" type="button" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10m-7 6h4"/></svg><span>絞り込み</span></button></div>
+          <div class="category-row" id="category-row" role="group" aria-label="ゲームのカテゴリ">
+            <button class="category-chip active" data-category="all" type="button" aria-pressed="true">すべて <span>20</span></button>
+            <button class="category-chip" data-category="action" type="button" aria-pressed="false">アクション</button>
+            <button class="category-chip" data-category="brain" type="button" aria-pressed="false">ひらめき</button>
+            <button class="category-chip" data-category="rhythm" type="button" aria-pressed="false">リズム</button>
+            <button class="category-chip" data-category="relax" type="button" aria-pressed="false">のんびり</button>
+          </div>
+          <div class="filter-panel" id="filter-panel" hidden>
+            <span class="filter-panel-title">プレイ時間</span>
+            <button class="filter-option selected" data-duration="all" type="button">すべて</button>
+            <button class="filter-option" data-duration="short" type="button">1分以内</button>
+            <button class="filter-option" data-duration="long" type="button">1分以上</button>
+            <span class="filter-panel-title filter-spacer">並び順</span>
+            <button class="filter-option selected" data-sort="recommended" type="button">おすすめ</button>
+            <button class="filter-option" data-sort="played" type="button">よく遊ぶ</button>
+            <button class="filter-option" data-sort="best" type="button">ベスト記録</button>
+          </div>
+          <div class="game-grid" id="game-grid" aria-live="polite"></div>
+          <div class="empty-state" id="empty-state" hidden><span>☁</span><strong>見つかりませんでした</strong><p>別のキーワードやカテゴリで探してみてね。</p><button class="text-action" id="clear-search" type="button">検索をクリア</button></div>
+        </section>
+      </section>
+
+      <section class="view secondary-view" id="view-favorites" hidden aria-labelledby="favorites-title">
+        <div class="page-intro"><p class="eyebrow">YOUR LITTLE COLLECTION</p><h1 id="favorites-title">お気に入り</h1><p>また遊びたいゲームを、ここに。</p></div>
+        <div class="game-grid" id="favorite-grid"></div>
+        <div class="empty-state" id="favorites-empty"><span>♡</span><strong>お気に入りはまだ空っぽ</strong><p>ゲームカードの♡をタップすると、ここに集まります。</p><button class="primary-button compact" data-nav="home" type="button">ゲームを探す</button></div>
+      </section>
+
+      <section class="view secondary-view" id="view-records" hidden aria-labelledby="records-title">
+        <div class="page-intro"><p class="eyebrow">YOUR PLAY JOURNAL</p><h1 id="records-title">あそびの記録</h1><p>遊んだぶんだけ、思い出が増えていく。</p></div>
+        <div class="record-overview" id="record-overview"></div>
+        <div class="record-section"><div class="section-heading small"><div><p class="eyebrow">PERSONAL BESTS</p><h2>ベストスコア</h2></div></div><div class="record-list" id="record-list"></div></div>
+        <button class="subtle-button reset-records" id="reset-records" type="button">記録をリセット</button>
+      </section>
+
+      <section class="view game-view" id="view-game" hidden aria-labelledby="game-title">
+        <div class="game-nav"><button class="back-button" id="game-back" type="button"><span aria-hidden="true">‹</span> 戻る</button><div class="game-nav-title"><span class="game-live-dot"></span><strong id="game-title">ゲーム</strong></div><button class="icon-button pause-button" id="game-pause" type="button" aria-label="一時停止"><span id="pause-icon">Ⅱ</span></button></div>
+        <div class="game-hud"><div class="hud-item"><small>スコア</small><strong id="hud-score">0</strong></div><div class="hud-progress"><div class="hud-progress-top"><span id="hud-progress-label">のこり時間</span><strong id="hud-time">30</strong></div><div class="progress-track"><span id="hud-progress-bar"></span></div></div><div class="hud-item hud-best"><small>ベスト</small><strong id="hud-best">—</strong></div></div>
+        <div class="game-instruction" id="game-instruction"><span class="instruction-icon">✦</span><p>遊び方がここに表示されます。</p></div>
+        <div class="game-board" id="game-board" aria-live="polite"></div>
+        <div class="game-footer"><span id="game-footnote">自分のペースで楽しもう。</span><button class="subtle-button" id="game-help" type="button">遊び方を見る</button></div>
+      </section>
+    </main>
+
+    <nav class="tabbar" aria-label="メインナビゲーション">
+      <button class="tab-button active" data-nav="home" type="button" aria-current="page"><span class="tab-icon">⌂</span><span>あそぶ</span></button>
+      <button class="tab-button" data-nav="favorites" type="button"><span class="tab-icon">♡</span><span>お気に入り</span><i id="favorite-count" class="tab-count" hidden>0</i></button>
+      <button class="tab-button" data-nav="records" type="button"><span class="tab-icon">▤</span><span>記録</span></button>
+    </nav>
+  </div>
+
+  <div class="modal-backdrop" id="modal-result" hidden>
+    <section class="sheet result-sheet" role="dialog" aria-modal="true" aria-labelledby="result-title">
+      <button class="sheet-close" data-close="result" type="button" aria-label="閉じる">×</button>
+      <div class="result-art" aria-hidden="true"><span class="result-glow"></span><span class="result-sheep">🐑</span><span class="result-star">✦</span></div>
+      <p class="eyebrow">WELL PLAYED</p><h2 id="result-title">いい感じ！</h2><p class="result-caption" id="result-caption">今日のひととき、ありがとう。</p>
+      <div class="result-score-card"><span>今回のスコア</span><strong id="result-score">0</strong><span id="result-best-label" class="result-best-label"></span></div>
+      <div class="result-meta"><span>プレイ時間 <b id="result-duration">—</b></span><span>ベスト <b id="result-best">—</b></span></div>
+      <div class="result-actions"><button class="primary-button" id="play-again" type="button">もう一度遊ぶ <span>↗</span></button><button class="secondary-button" id="result-home" type="button">ゲーム一覧へ</button></div>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" id="modal-pause" hidden>
+    <section class="sheet pause-sheet" role="dialog" aria-modal="true" aria-labelledby="pause-title"><div class="pause-icon">Ⅱ</div><p class="eyebrow">TAKE YOUR TIME</p><h2 id="pause-title">ひとやすみ</h2><p>ゲームは一時停止中です。準備ができたら戻ろう。</p><button class="primary-button" id="resume-game" type="button">つづける</button><button class="secondary-button" id="quit-game" type="button">ゲームをやめる</button></section>
+  </div>
+
+  <div class="modal-backdrop" id="modal-settings" hidden>
+    <section class="sheet settings-sheet" role="dialog" aria-modal="true" aria-labelledby="settings-title"><button class="sheet-close" data-close="settings" type="button" aria-label="閉じる">×</button><p class="eyebrow">YOUR COMFORT</p><h2 id="settings-title">設定</h2>
+      <div class="setting-row"><div><strong>サウンド</strong><small>やさしい効果音を鳴らす</small></div><button class="toggle" id="setting-sound" type="button" role="switch" aria-checked="true"><span></span></button></div>
+      <div class="setting-row"><div><strong>バイブレーション</strong><small>対応端末で軽く振動する</small></div><button class="toggle" id="setting-vibration" type="button" role="switch" aria-checked="false"><span></span></button></div>
+      <div class="setting-row"><div><strong>画面の動き</strong><small>アニメーションを控えめにする</small></div><button class="toggle" id="setting-motion" type="button" role="switch" aria-checked="false"><span></span></button></div>
+      <div class="setting-row"><div><strong>テーマ</strong><small>端末の設定に合わせることもできます</small></div><select id="setting-theme" aria-label="テーマ"><option value="system">端末に合わせる</option><option value="light">ライト</option><option value="dark">ダーク</option></select></div>
+      <p class="settings-note">記録と設定はこの端末のブラウザー内に保存されます。アカウント登録は不要です。</p>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
